@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Business Statistics Pipeline from Scratch — Anna Poltieva</title>
+  <meta name="description" content="Case study: a new ETL pipeline in Python and Dagster that cut revenue-reporting statistics processing from 2 hours to 7 minutes.">
+  <meta name="author" content="Anna Poltieva">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building a Business Statistics Pipeline from Scratch">
+  <meta property="og:description" content="Case study: a new ETL pipeline in Python and Dagster for revenue-reporting statistics.">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="Anna Poltieva, home">AP</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#case-studies" aria-current="true">Case studies</a></li>
+          <li><a href="../index.html#ai">AI</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-study" id="top">
+      <div class="container">
+        <a class="back-link" href="../index.html#case-studies">← All case studies</a>
+
+        <header class="case-header">
+          <p class="eyebrow">Case study</p>
+          <h1>Building a Business Statistics Pipeline from Scratch</h1>
+          <p class="lead">A new ETL pipeline in Python and Dagster, designed and built independently to replace a two-hour Ruby process that produced revenue-reporting statistics. Processing time dropped from 2 hours to 7 minutes.</p>
+
+          <dl class="case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Data Engineer</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>
+                <ul class="tags tags-sm">
+                  <li>Python</li>
+                  <li>Dagster</li>
+                  <li>dbt</li>
+                  <li>PostgreSQL</li>
+                  <li>Ahrefs API</li>
+                  <li>SerpApi</li>
+                  <li>Ruby</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Verification</dt>
+              <dd><a href="https://www.linkedin.com/in/pina-pedrolucas/en/" rel="noopener">Pedro L.</a>, Tech Lead</dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="case-section" aria-labelledby="context-title">
+          <h2 id="context-title">Business context</h2>
+          <div class="prose">
+            <p>The company needed to generate business-critical statistics used for revenue reporting. The existing Ruby-based implementation took approximately two hours to complete. A new processing solution was needed to improve performance and provide a maintainable data processing architecture.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="contribution-title">
+          <h2 id="contribution-title">My contribution</h2>
+          <div class="prose">
+            <p>I independently designed and implemented a new ETL pipeline from scratch using Python and Dagster. The pipeline consolidated data from multiple sources, enriched it with third-party information from the Ahrefs API and SerpApi, and produced structured statistical datasets.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="architecture-title">
+          <h2 id="architecture-title">Pipeline architecture</h2>
+          <ol class="steps">
+            <li>
+              <h3>Extraction and intermediate storage</h3>
+              <p>Extracted event data from tables in an external database and stored the extracted datasets in intermediate tables in the Dagster Knowledge Base.</p>
+            </li>
+            <li>
+              <h3>Transformation and enrichment</h3>
+              <p>Combined event data with internal provider information using dbt, enriched the datasets using the Ahrefs API and SerpApi, and transformed the results for statistical reporting.</p>
+            </li>
+            <li>
+              <h3>Loading</h3>
+              <p>Loaded the processed datasets into dedicated statistical tables in the database.</p>
+            </li>
+          </ol>
+
+          <figure class="diagram">
+            <!-- Without JavaScript this link opens the SVG itself; js/main.js opens the dialog below instead. -->
+            <a class="diagram-preview" href="../assets/stats_job.svg" data-lightbox="stats-graph">
+              <img src="../assets/stats_job.svg" width="5310" height="1925" loading="lazy" decoding="async"
+                   alt="Dagster asset graph of the statistics pipeline, showing event and source tables flowing into the category, vendor and provider statistics.">
+              <span class="diagram-hint" aria-hidden="true">View full size ⤢</span>
+            </a>
+            <figcaption>The pipeline's Dagster asset graph.</figcaption>
+          </figure>
+
+          <dialog class="lightbox" id="stats-graph" aria-labelledby="stats-graph-title">
+            <div class="lightbox-bar">
+              <p class="lightbox-title" id="stats-graph-title">Dagster asset graph <span class="lightbox-tip">· drag to pan</span></p>
+              <div class="lightbox-zoom">
+                <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              </div>
+              <a href="../assets/stats_job.svg" target="_blank" rel="noopener">Open in new tab</a>
+              <form method="dialog">
+                <button class="lightbox-close" type="submit" aria-label="Close" autofocus>×</button>
+              </form>
+            </div>
+            <div class="lightbox-body">
+              <img src="../assets/stats_job.svg" width="5310" height="1925" alt="" draggable="false" loading="lazy">
+            </div>
+          </dialog>
+        </section>
+
+        <section class="case-section" aria-labelledby="results-title">
+          <h2 id="results-title">Results</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Before</th>
+                <th scope="col">After</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Processing time</th>
+                <td>2 hours</td>
+                <td class="is-highlight">7 minutes</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="prose">
+            <ul>
+              <li>Reduced processing time by approximately 94%.</li>
+              <li>Achieved approximately 17× faster statistics generation.</li>
+              <li>Built a new data processing solution from scratch.</li>
+              <li>Consolidated multiple data sources and third-party enrichment into one workflow.</li>
+              <li>Improved the efficiency of revenue reporting.</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading">Key competencies</h3>
+          <ul class="tags">
+            <li>Python</li>
+            <li>ETL architecture</li>
+            <li>Dagster orchestration</li>
+            <li>Multi-source data integration</li>
+            <li>API integration</li>
+            <li>Data enrichment</li>
+            <li>PostgreSQL</li>
+            <li>Performance optimization</li>
+            <li>Solution ownership</li>
+          </ul>
+        </section>
+
+        <p class="case-footer">
+          <a class="btn" href="../index.html#case-studies">← All case studies</a>
+          <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Anna Poltieva</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>

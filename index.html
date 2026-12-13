@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anna Poltieva — Software Engineer</title>
+  <meta name="description" content="Software engineer with about five years of experience in Ruby on Rails, Python and Dagster data pipelines, and API integrations. Case studies and experience.">
+  <meta name="author" content="Anna Poltieva">
+
+  <!-- Social preview. TODO: after deploy, set the real URL and add an image (1200×630). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anna Poltieva — Software Engineer">
+  <meta property="og:description" content="Case studies and experience in Ruby on Rails, Python and Dagster data pipelines, and API integrations.">
+  <!-- <meta property="og:url" content="https://YOUR-DOMAIN/"> -->
+  <!-- <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.png"> -->
+  <!-- <link rel="canonical" href="https://YOUR-DOMAIN/"> -->
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Apply a saved theme before first paint, so there is no flash of the wrong colors -->
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Anna Poltieva, back to top">AP</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#case-studies">Case studies</a></li>
+          <li><a href="#ai">AI</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <h1>Anna Poltieva</h1>
+        <p class="hero-role">Software Engineer</p>
+        <p class="lead">I solve problems for a living. A detail-oriented developer with a passion for making solutions that matter.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#case-studies">View my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section-title" id="about-title">About</h2>
+        <div class="prose">
+          <p>Software engineer with five years of experience across fullstack development, data engineering, and
+            business-critical data processing. My work combines application development, Python-based data pipelines, API
+            integrations, and business-focused technical delivery. I have independently owned KPI-driven initiatives, translating
+            business requirements into technical solutions and delivering measurable improvements in performance, reliability, and
+            data consistency.</p>
+          <p>I also integrate AI tools into my daily workflow. <a href="#ai">More on that below.</a></p>
+        </div>
+
+        <h3 class="subheading">Tech I work with</h3>
+        <dl class="skills">
+          <div class="skill-group">
+            <dt>Languages</dt>
+            <dd>
+              <ul class="tags">
+                <li>Ruby</li>
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Frameworks</dt>
+            <dd>
+              <ul class="tags">
+                <li>Ruby on Rails</li>
+                <li>React</li>
+                <li>Active Admin</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Data processing</dt>
+            <dd>
+              <ul class="tags">
+                <li>Dagster</li>
+                <li>dbt</li>
+                <li>NLTK</li>
+                <li>spaCy</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Databases</dt>
+            <dd>
+              <ul class="tags">
+                <li>PostgreSQL</li>
+                <li>Redis</li>
+                <li>SQLite</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Testing</dt>
+            <dd>
+              <ul class="tags">
+                <li>RSpec</li>
+                <li>Pytest</li>
+                <li>Postman</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>DevOps &amp; cloud</dt>
+            <dd>
+              <ul class="tags">
+                <li>Docker</li>
+                <li>GitHub Actions</li>
+                <li>Git</li>
+                <li>AWS</li>
+                <li>Cloudflare</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>AI</dt>
+            <dd>
+              <ul class="tags">
+                <li>Claude</li>
+                <li>Codex</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Case studies. Copy an <article class="card"> block per case study. -->
+    <section class="section" id="case-studies" aria-labelledby="case-studies-title">
+      <div class="container">
+        <h2 class="section-title" id="case-studies-title">Case studies</h2>
+        <div class="prose section-intro">
+          <p>While most of my professional work has been on closed-source software, I'd like to present a few case studies that showcase my technical abilities, specifically:</p>
+          <ul>
+            <li><a href="case-studies/business-statistics-pipeline.html">owning KPI initiatives and delivering complex projects</a>;</li>
+            <li><a href="case-studies/subscription-billing.html">balancing architectural quality against delivery scope in an enterprise environment with legacy systems and technical debt</a>;</li>
+            <li><a href="case-studies/invoicing-accuracy.html">debugging financial calculations to improve invoicing accuracy and charging reliability</a>;</li>
+            <li><a href="case-studies/intent-data-processing.html">leveraging AI in an unfamiliar framework while taking ownership of and responsibility for the solution</a>.</li>
+          </ul>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3><a href="case-studies/business-statistics-pipeline.html">Building a Business Statistics Pipeline from Scratch</a></h3>
+            <p>Independently designed and built a Python and Dagster ETL pipeline for revenue-reporting statistics, cutting processing time from 2 hours to 7 minutes.</p>
+            <ul class="tags tags-sm">
+              <li>Python</li>
+              <li>Dagster</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <p class="card-cta" aria-hidden="true">Read case study →</p>
+          </article>
+          <article class="card">
+            <h3><a href="case-studies/subscription-billing.html">Designing a Subscription Billing Subsystem</a></h3>
+            <p>Added a subscription offering with its own billing lifecycle to an established Rails codebase, refactoring incrementally instead of growing an overloaded model.</p>
+            <ul class="tags tags-sm">
+              <li>Ruby on Rails</li>
+              <li>Ruby</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <p class="card-cta" aria-hidden="true">Read case study →</p>
+          </article>
+          <article class="card">
+            <h3><a href="case-studies/invoicing-accuracy.html">Improving Invoicing Accuracy and Charging Reliability</a></h3>
+            <p>Found and fixed the calculation issues behind mismatches between charging records and invoice reporting in a Braintree-integrated Rails invoicing system.</p>
+            <ul class="tags tags-sm">
+              <li>Ruby on Rails</li>
+              <li>Braintree</li>
+              <li>RSpec</li>
+            </ul>
+            <p class="card-cta" aria-hidden="true">Read case study →</p>
+          </article>
+          <article class="card">
+            <h3><a href="case-studies/intent-data-processing.html">Redesigning Intent-Data Event Processing</a></h3>
+            <p>Redesigned Cloudflare event processing into a hybrid workflow: Dagster preprocesses and batches the events, and the Rails backend enriches and stores them.</p>
+            <ul class="tags tags-sm">
+              <li>Cloudflare</li>
+              <li>Dagster</li>
+              <li>Ruby on Rails</li>
+            </ul>
+            <p class="card-cta" aria-hidden="true">Read case study →</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-assisted software engineering -->
+    <section class="section" id="ai" aria-labelledby="ai-title">
+      <div class="container">
+        <h2 class="section-title" id="ai-title">AI-assisted software engineering</h2>
+        <div class="prose">
+          <p>I integrate AI-powered development tools into my everyday engineering workflow to improve development efficiency and problem-solving.</p>
+        </div>
+
+        <dl class="skills">
+          <div class="skill-group">
+            <dt>Tools</dt>
+            <dd>
+              <ul class="tags">
+                <li>Claude</li>
+                <li>OpenAI Codex</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        <h3 class="subheading">Practical applications</h3>
+        <div class="prose">
+          <ul>
+            <li>Exploring alternative implementation approaches for engineering tasks.</li>
+            <li>Investigating and troubleshooting complex technical problems.</li>
+            <li>Generating and refining code.</li>
+            <li>Supporting refactoring and code quality improvements.</li>
+            <li>Accelerating development while retaining responsibility for technical decisions and code validation.</li>
+          </ul>
+        </div>
+
+        <p class="callout">I treat AI-generated output as a starting point that requires engineering review, testing, and validation before integration into the codebase.</p>
+      </div>
+    </section>
+
+    <!-- Experience: newest first. Copy an <li class="role"> block per position. -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <h2 class="section-title" id="experience-title">Experience</h2>
+        <ol class="timeline">
+          <li class="role">
+            <p class="role-period"><time datetime="2023-03">Mar 2023</time> – <time datetime="2026-12">Dec 2026</time></p>
+            <div>
+              <h3>Intermediate Ruby Software Engineer + Data Engineer</h3>
+              <p class="role-org">Black &amp; White Zebra (AdTech) · Contractor via Gera-IT</p>
+
+              <h4 class="role-subhead">Ruby on Rails Engineer</h4>
+              <div class="prose">
+                <ul>
+                  <li>Maintained legacy systems on Ruby 2.7 and independently delivered multiple KPI-driven initiatives on newer projects (Rails, AWS), from requirements through implementation and delivery, while leveraging AI to speed up the development process.</li>
+                  <li>Supported and expanded a custom invoicing system and oversaw invoice quality through dry runs and send-off, ensuring vendors received invoices on time with correct amounts (Rails, Braintree).</li>
+                  <li>Worked on improving the stability and quality of the charging system, eliminating inconsistencies between charging and invoice reporting (Rails).</li>
+                  <li>Developed features for the Active Admin dashboard (Rails, JS) and for a dedicated vendor dashboard's API and frontend (JSON:API, React).</li>
+                  <li>Pushed for the adoption of automated tests (RSpec).</li>
+                  <li>Collaborated with international teams (UK, US, Canada, Brazil, and Ukraine).</li>
+                </ul>
+              </div>
+
+              <h4 class="role-subhead">Data Engineer (Python)</h4>
+              <div class="prose">
+                <ul>
+                  <li>Migrated stats generation from Ruby to a Dagster ETL pipeline, cutting stats generation time from 2 hours to 7 minutes and streamlining revenue reporting.</li>
+                  <li>Migrated intent-data event handling from Ruby to a Dagster EtLT pipeline, normalizing event handling.</li>
+                  <li>Created an ETL pipeline for SEO data enrichment and handling, consolidating previously divided data into one place.</li>
+                </ul>
+              </div>
+
+              <ul class="tags tags-sm">
+                <li>Ruby on Rails</li>
+                <li>Python</li>
+                <li>Dagster</li>
+                <li>AWS</li>
+                <li>Braintree</li>
+                <li>Active Admin</li>
+                <li>React</li>
+                <li>RSpec</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role-period"><time datetime="2023-01">Jan 2023</time> – <time datetime="2023-03">Mar 2023</time></p>
+            <div>
+              <h3>Technical Mentor, Ruby on Rails beginner course</h3>
+              <p class="role-org">SoftServe</p>
+              <div class="prose">
+                <p>Supported a group of Ruby on Rails engineering students during their group project as a technical mentor.</p>
+              </div>
+              <ul class="tags tags-sm">
+                <li>Ruby on Rails</li>
+                <li>Mentoring</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role-period"><time datetime="2021-12">Dec 2021</time> – <time datetime="2023-03">Mar 2023</time></p>
+            <div>
+              <h3>Junior–Middle Ruby Developer</h3>
+              <p class="role-org">Kenna Security, Cisco (InfoSec) · Contractor via SoftServe</p>
+              <div class="prose">
+                <ul>
+                  <li>Led a sub-team of 2 people.</li>
+                  <li>Estimated, prioritized, and distributed tasks in Jira, streamlining the workflow.</li>
+                  <li>Developed features for the service modules (Rails, Sinatra, HTTParty, PostgreSQL).</li>
+                  <li>Produced tests (RSpec), improving coverage.</li>
+                  <li>Worked extensively on support requests, improving customer satisfaction.</li>
+                  <li>Maintained documentation, ensuring process clarity.</li>
+                  <li>Onboarded and supported new team members, speeding up development.</li>
+                </ul>
+              </div>
+              <ul class="tags tags-sm">
+                <li>Ruby on Rails</li>
+                <li>Sinatra</li>
+                <li>HTTParty</li>
+                <li>PostgreSQL</li>
+                <li>RSpec</li>
+                <li>Jira</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role-period"><time datetime="2021-08">Aug 2021</time> – <time datetime="2021-10">Oct 2021</time></p>
+            <div>
+              <h3>Intern–Junior Ruby Engineer</h3>
+              <p class="role-org">Deliveroo · Contractor via SoftServe</p>
+              <div class="prose">
+                <p>Built a personal project to strengthen my Ruby skills.</p>
+              </div>
+              <ul class="tags tags-sm">
+                <li>Ruby</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <div class="prose">
+          <p>I'm open to new opportunities and interesting conversations. The best way to reach me is by LinkedIn or email.</p>
+        </div>
+        <ul class="contact-links">
+          <!-- LinkedIn URL is percent-encoded: linkedin.com/in/анна-полтьева-040937166/ -->
+          <li><a class="btn btn-primary" href="https://www.linkedin.com/in/%D0%B0%D0%BD%D0%BD%D0%B0-%D0%BF%D0%BE%D0%BB%D1%82%D1%8C%D0%B5%D0%B2%D0%B0-040937166/" rel="me noopener">LinkedIn</a></li>
+          <li><a class="btn" href="mailto:poltyeva.anna@gmail.com">poltyeva.anna@gmail.com</a></li>
+          <li><a class="btn" href="https://github.com/Poltieva" rel="me noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Anna Poltieva</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>

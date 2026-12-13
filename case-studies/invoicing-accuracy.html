@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Improving Invoicing Accuracy and Charging Reliability — Anna Poltieva</title>
+  <meta name="description" content="Case study: eliminating discrepancies between charging records and invoice reporting in a Rails invoicing system integrated with Braintree.">
+  <meta name="author" content="Anna Poltieva">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Improving Invoicing Accuracy and Charging Reliability">
+  <meta property="og:description" content="Case study: eliminating discrepancies between charging records and invoice reporting in a Braintree-integrated Rails invoicing system.">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="Anna Poltieva, home">AP</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#case-studies" aria-current="true">Case studies</a></li>
+          <li><a href="../index.html#ai">AI</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-study" id="top">
+      <div class="container">
+        <a class="back-link" href="../index.html#case-studies">← All case studies</a>
+
+        <header class="case-header">
+          <p class="eyebrow">Case study</p>
+          <h1>Improving Invoicing Accuracy and Charging Reliability</h1>
+          <p class="lead">Finding and fixing the calculation issues behind mismatches between charging records and invoice reporting in a Rails invoicing system integrated with Braintree, then adding dry runs and monitoring to keep them consistent.</p>
+
+          <dl class="case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Backend Engineer</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>
+                <ul class="tags tags-sm">
+                  <li>Ruby on Rails</li>
+                  <li>Braintree</li>
+                  <li>RSpec</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Verification</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/andriy-kyrylenko-5b58bb2/" rel="noopener">Andriy K.</a>, Tech Lead<br>
+                <a href="https://www.linkedin.com/in/chris-jennings-84737a4/" rel="noopener">Chris J.</a>, Project Manager
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="case-section" aria-labelledby="context-title">
+          <h2 id="context-title">Business context</h2>
+          <div class="prose">
+            <p>The company operated a custom invoicing system integrated with Braintree to manage customer charging and invoice generation. Accurate financial calculations were essential to ensure consistency between charging records and invoice reporting.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="challenge-title">
+          <h2 id="challenge-title">The challenge</h2>
+          <div class="prose">
+            <p>Discrepancies between charging records and invoice reporting were caused by calculation issues in the invoicing and charging processes. These inconsistencies needed to be identified and corrected to ensure reliable financial reporting.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="contribution-title">
+          <h2 id="contribution-title">My contribution</h2>
+          <div class="prose">
+            <p>I independently owned improvements to the invoicing and revenue processes, working on the existing Rails-based invoicing system.</p>
+            <ul>
+              <li>Investigated discrepancies between charging records and invoice reporting.</li>
+              <li>Identified and addressed calculation issues affecting financial data consistency.</li>
+              <li>Improved invoicing logic to ensure accurate calculations.</li>
+              <li>Used validation and dry runs to verify changes before delivery.</li>
+              <li>Improved delivery monitoring to support reliable invoice processing.</li>
+            </ul>
+          </div>
+
+          <figure class="diagram">
+            <!-- Without JavaScript this link opens the image itself; js/main.js opens the dialog below instead. -->
+            <a class="diagram-preview is-light" href="../assets/before_and_after_invoice_workflow.webp" data-lightbox="workflow-image">
+              <img src="../assets/before_and_after_invoice_workflow.webp" width="1774" height="887" loading="lazy" decoding="async"
+                   alt="Invoicing workflow before and after. Before: event charging, invoice creation, then invoice charging and sending, ending in discrepancies in the reported amounts. After: event charging, monitoring jobs, dry run, resolving the discrepancies, invoice creation, invoice charging, and invoice sending.">
+              <span class="diagram-hint" aria-hidden="true">View full size ⤢</span>
+            </a>
+            <figcaption>The invoicing workflow before and after the changes.</figcaption>
+          </figure>
+
+          <dialog class="lightbox" id="workflow-image" aria-labelledby="workflow-image-title">
+            <div class="lightbox-bar">
+              <p class="lightbox-title" id="workflow-image-title">Invoicing workflow, before and after <span class="lightbox-tip">· drag to pan</span></p>
+              <div class="lightbox-zoom">
+                <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              </div>
+              <a href="../assets/before_and_after_invoice_workflow.webp" target="_blank" rel="noopener">Open in new tab</a>
+              <form method="dialog">
+                <button class="lightbox-close" type="submit" aria-label="Close" autofocus>×</button>
+              </form>
+            </div>
+            <div class="lightbox-body">
+              <img src="../assets/before_and_after_invoice_workflow.webp" width="1774" height="887" alt="" draggable="false" loading="lazy">
+            </div>
+          </dialog>
+
+          <div class="prose code-intro">
+            <p>Example of a test that checks the monitoring for mismatched balances:</p>
+          </div>
+          <figure class="code-block">
+            <figcaption>charge_clicks_service_spec.rb <span class="code-note">· anonymized excerpt</span></figcaption>
+            <pre><code class="language-ruby"># frozen_string_literal: true
+
+              require 'rails_helper'
+
+              RSpec.describe Customer::Campaign::Charge::ChargeClicksService do
+                describe '#perform' do
+                  context 'when campaign is found' do
+                    context 'when campaign is paused' do
+                      context 'when duplicate comes in after the main leads was charged' do
+                        ...
+                      end
+
+                      context 'when balance differs from ppc balances' do
+                        let!(:ahoy_event) { create(:ahoy_event, name: 'Lead', provider: provider, visit: visit) }
+
+                        before do
+                          campaign.increment_balance!(102)
+                          campaign.update(balance: 10_340)
+                        end
+
+                        # rubocop:disable RSpec/MultipleExpectations
+                        it 'sends email to provider' do
+                          expect_any_instance_of(ProvidersWorker).to receive(:perform) do |_, action, args|
+                            expect(action).to eq('send_problematic_balance_notification')
+                            expect(args[:provider_id]).to eq(campaign.provider_id)
+                            expect(args[:last_balance]).to eq(campaign.reload.balance)
+                            expect(args[:last_ppc_balance].except('updated_at')).to(
+                              eq(campaign.ppc_balances.order(:updated_at).last.as_json.except('updated_at'))
+                            )
+                            expect(args[:last_recorded_click_id]).to eq(ahoy_event.id)
+                          end
+
+                          result
+                        end
+                        # rubocop:enable RSpec/MultipleExpectations
+                      end
+                      ...
+              </code></pre>
+          </figure>
+        </section>
+
+        <section class="case-section" aria-labelledby="results-title">
+          <h2 id="results-title">Results</h2>
+          <div class="prose">
+            <ul>
+              <li>Eliminated discrepancies between charging records and invoice reporting.</li>
+              <li>Improved the accuracy of invoicing calculations.</li>
+              <li>Increased reliability of charging and invoicing workflows.</li>
+              <li>Strengthened validation and monitoring of invoice delivery.</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading">Key competencies</h3>
+          <ul class="tags">
+            <li>Business logic implementation</li>
+            <li>Financial data accuracy</li>
+            <li>Debugging</li>
+            <li>Backend engineering</li>
+            <li>API integrations</li>
+            <li>Validation</li>
+            <li>Reliability engineering</li>
+          </ul>
+        </section>
+
+        <p class="case-footer">
+          <a class="btn" href="../index.html#case-studies">← All case studies</a>
+          <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Anna Poltieva</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>

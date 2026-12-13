@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redesigning Intent-Data Event Processing — Anna Poltieva</title>
+  <meta name="description" content="Case study: a hybrid event-processing workflow turning Cloudflare events into enriched intent-data records, split between Dagster preprocessing and a Ruby on Rails backend.">
+  <meta name="author" content="Anna Poltieva">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Redesigning Intent-Data Event Processing">
+  <meta property="og:description" content="Case study: Cloudflare events to enriched intent-data records, via Dagster preprocessing and a Ruby on Rails backend.">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="Anna Poltieva, home">AP</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#case-studies" aria-current="true">Case studies</a></li>
+          <li><a href="../index.html#ai">AI</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-study" id="top">
+      <div class="container">
+        <a class="back-link" href="../index.html#case-studies">← All case studies</a>
+
+        <header class="case-header">
+          <p class="eyebrow">Case study</p>
+          <h1>Redesigning Intent-Data Event Processing</h1>
+          <p class="lead">A hybrid EtLT event-processing workflow that turns Cloudflare events into enriched intent-data records, dividing the work between a Dagster preprocessing pipeline and the existing Ruby on Rails backend.</p>
+
+          <dl class="case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Data Engineer / Backend Engineer</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>
+                <ul class="tags tags-sm">
+                  <li>Cloudflare</li>
+                  <li>Python</li>
+                  <li>Dagster</li>
+                  <li>Ruby on Rails</li>
+                  <li>API integrations</li>
+                  <li>PostgreSQL</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Verification</dt>
+              <dd><a href="https://www.linkedin.com/in/pina-pedrolucas/en/" rel="noopener">Pedro L.</a>, Tech Lead</dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="case-section" aria-labelledby="context-title">
+          <h2 id="context-title">Business context</h2>
+          <div class="prose">
+            <p>The company needed to process Cloudflare events and transform them into structured intent-data records enriched with additional business information. The workflow involved multiple services and technologies, requiring coordinated event aggregation, preprocessing, enrichment, and storage.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="contribution-title">
+          <h2 id="contribution-title">My contribution</h2>
+          <div class="prose">
+            <p>I redesigned the event-processing workflow into a hybrid architecture combining Cloudflare event aggregation, Dagster preprocessing, API-based batch transfer, and Ruby on Rails processing. The design divided responsibilities between the data orchestration layer and the existing backend application.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Event aggregation</h3>
+              <p>Aggregated incoming events from Cloudflare and prepared the collected events for downstream processing.</p>
+            </li>
+            <li>
+              <h3>Dagster preprocessing</h3>
+              <p>Selected relevant event types and fields, reshaped the data into the format expected by the receiving API, and prepared batches for transfer.</p>
+            </li>
+            <li>
+              <h3>API integration and backend processing</h3>
+              <p>Sent processed events to the Ruby on Rails application in batches. The Rails application completed the remaining transformations and enrichment, then loaded the resulting records into the database.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="case-section" aria-labelledby="ai-title">
+          <h2 id="ai-title">Leveraging AI in an unfamiliar framework</h2>
+          <div class="prose">
+            <p>Dagster was a new technology for me. I leveraged AI to deliver this feature, while taking ownership of and responsibility for the solution.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="architecture-title">
+          <h2 id="architecture-title">Pipeline architecture</h2>
+          <ol class="flow" aria-label="Pipeline stages, in order">
+            <li class="flow-stage">
+              <p class="flow-layer">Cloudflare</p>
+              <ol class="flow-steps">
+                <li>Cloudflare events</li>
+                <li>Event aggregation</li>
+              </ol>
+            </li>
+            <li class="flow-stage">
+              <p class="flow-layer">Dagster</p>
+              <ol class="flow-steps">
+                <li>Event and field selection</li>
+                <li>Data restructuring</li>
+                <li>Batch preparation</li>
+              </ol>
+            </li>
+            <li class="flow-stage">
+              <p class="flow-layer">API</p>
+              <ol class="flow-steps">
+                <li>Batch transfer</li>
+              </ol>
+            </li>
+            <li class="flow-stage">
+              <p class="flow-layer">Ruby on Rails</p>
+              <ol class="flow-steps">
+                <li>Further transformation</li>
+                <li>Data enrichment</li>
+                <li>Loading into the database</li>
+              </ol>
+            </li>
+          </ol>
+        </section>
+
+        <section class="case-section" aria-labelledby="results-title">
+          <h2 id="results-title">Results</h2>
+          <div class="prose">
+            <ul>
+              <li>Redesigned the event-processing workflow across multiple technologies.</li>
+              <li>Introduced Dagster for structured event preprocessing and orchestration.</li>
+              <li>Standardized event payloads before transferring them to the backend.</li>
+              <li>Divided processing responsibilities between the data pipeline and application backend.</li>
+              <li>Established a maintainable integration workflow for intent-data processing.</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading">Key competencies</h3>
+          <ul class="tags">
+            <li>Event processing</li>
+            <li>Python</li>
+            <li>Dagster</li>
+            <li>API integration</li>
+            <li>Batch processing</li>
+            <li>Ruby on Rails</li>
+            <li>Data transformation</li>
+            <li>Multi-service architecture</li>
+            <li>System integration</li>
+          </ul>
+        </section>
+
+        <p class="case-footer">
+          <a class="btn" href="../index.html#case-studies">← All case studies</a>
+          <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Anna Poltieva</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>

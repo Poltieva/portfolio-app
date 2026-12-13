@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing a Subscription Billing Subsystem — Anna Poltieva</title>
+  <meta name="description" content="Case study: designing a subscription billing subsystem (installments, invoicing and charging) in an established Rails codebase through incremental refactoring.">
+  <meta name="author" content="Anna Poltieva">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Designing a Subscription Billing Subsystem">
+  <meta property="og:description" content="Case study: a subscription billing subsystem in an established Rails codebase, built through incremental refactoring.">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="Anna Poltieva, home">AP</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#case-studies" aria-current="true">Case studies</a></li>
+          <li><a href="../index.html#ai">AI</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-study" id="top">
+      <div class="container">
+        <a class="back-link" href="../index.html#case-studies">← All case studies</a>
+
+        <header class="case-header">
+          <p class="eyebrow">Case study</p>
+          <h1>Designing a Subscription Billing Subsystem</h1>
+          <p class="lead">A dedicated subscription domain with its own billing lifecycle (installments, invoice generation and charging), introduced into an established Rails codebase through incremental refactoring rather than by growing an already overloaded model.</p>
+
+          <dl class="case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Backend Engineer</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>
+                <ul class="tags tags-sm">
+                  <li>Ruby on Rails</li>
+                  <li>Ruby</li>
+                  <li>PostgreSQL</li>
+                  <li>Custom billing system</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Verification</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/andriy-kyrylenko-5b58bb2/" rel="noopener">Andriy K.</a>, Tech Lead<br>
+                <a href="https://www.linkedin.com/in/chris-jennings-84737a4/" rel="noopener">Chris J.</a>, Project Manager
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="case-section" aria-labelledby="context-title">
+          <h2 id="context-title">Business context</h2>
+          <div class="prose">
+            <p>The platform supported multiple types of advertising campaigns, with campaign responsibilities concentrated in a single Rails model, <code>Customer::Campaign</code>. The business needed to introduce a subscription-based offering with its own billing lifecycle, including installments, invoice generation, and charging.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="challenge-title">
+          <h2 id="challenge-title">The challenge</h2>
+          <div class="prose">
+            <p><code>Customer::Campaign</code> had accumulated responsibilities for different campaign types and billing processes. Adding subscription functionality directly to this model would have increased its complexity and reinforced the God Object anti-pattern. Invoice generation was also tightly coupled to the campaign model, making it difficult to introduce an independent subscription billing lifecycle.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="approach-title">
+          <h2 id="approach-title">My architectural approach</h2>
+          <div class="prose">
+            <p>I chose an incremental refactoring approach rather than expanding the existing model or attempting a broad rewrite outside the scope of the initiative.</p>
+            <ul>
+              <li>Kept <code>Customer::Campaign</code> as the existing PPC (pay-per-click) campaign model, avoiding an extensive refactoring that was not central to the initiative.</li>
+              <li>Separated PPL (pay-per-lead) campaign responsibilities from the main campaign model, creating a clearer boundary between them.</li>
+              <li>Introduced a dedicated <code>Subscription</code> model with its own domain responsibilities and billing lifecycle.</li>
+              <li>Designed subscription billing independently instead of extending campaign-specific invoicing logic.</li>
+            </ul>
+            <p>The intention was to enable further separation of the remaining campaign responsibilities as a future refactoring effort.</p>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="implementation-title">
+          <h2 id="implementation-title">Implementation</h2>
+          <p class="section-note">Code samples are anonymized excerpts from the original codebase.</p>
+          <ol class="steps">
+            <li>
+              <h3>Subscription domain model</h3>
+              <p>Created a dedicated model to represent subscriptions independently of advertising campaign types.</p>
+              <figure class="code-block">
+                <figcaption>subscription_model.rb</figcaption>
+                <pre><code class="language-ruby"># frozen_string_literal: true
+
+                  class SubscriptionExample &lt; ApplicationRecord
+                    acts_as_paranoid
+
+                    enum status: {
+                      active: 0,
+                      cancelled: 1,
+                      expired: 2,
+                      renewed: 3
+                    }
+                    enum billing_cycle: { monthly: 0, annual: 1 }
+
+                    # Associations
+                    belongs_to :customer, class_name: '::Customer'
+                    belongs_to :payment_detail, class_name: 'Account::PaymentDetail'
+                    has_many :installments, class_name: '::Subscription::Installment', dependent: :destroy
+                    has_paper_trail versions: { class_name: '::Subscription::Version' }
+
+                    # Validations
+                    validates :amount, :billing_cycle, :end_date, :customer,
+                              :start_date, :status, presence: true
+                    validates :amount, numericality: { only_float: true }
+                    validates :auto_renew, inclusion: { in: [true, false] }
+                    validates :cc_active, inclusion: { in: [true, false] }
+                    validates :active_invoice, inclusion: { in: [true, false] }
+                    validate :only_one_active_type, if: -&gt;{ cc_active_changed? || active_invoice_changed? }
+                    validate :dates_are_first_of_month, if: -&gt;{ start_date_changed? || end_date_changed? }
+                    validate :check_cc_expiry_date, if: -&gt;{ cc_active? }
+                    validate :check_payment_method_valid, if: :validate_check_payment_method_valid?
+
+                    # Callbacks
+                    after_create :create_installments
+
+                    def dates_are_first_of_month
+                      errors.add(:start_date, 'must be the first of the month.') if start_date.day != 1
+                      errors.add(:end_date, 'must be the end of the month.') if end_date.day != end_date.end_of_month.day
+                    end
+
+                    def only_one_active_type
+                      return unless cc_active? &amp;&amp; active_invoice?
+
+                      errors.add(:base, 'Only one of Credit Card Active or Bank Transfer Active can be true.')
+                    end
+
+                    def check_cc_expiry_date
+                      Calculations::Subscription::CheckCcExpiryDate.new(self).perform
+                    end
+
+                    def validate_check_payment_method_valid?
+                      cc_active_changed?(from: false, to: true) || payment_detail_id_changed?
+                    end
+
+                    def check_payment_method_valid
+                      Calculations::Subscription::CheckPaymentMethodValid.new(self).perform
+                    end
+
+                    def create_installments
+                      Calculations::Subscription::CreateSubscriptionInstallments.new(self).perform
+                    end
+                  end
+                </code></pre>
+              </figure>
+            </li>
+            <li>
+              <h3>Installment management</h3>
+              <p>Implemented associated installment records to represent the subscription payment structure.</p>
+            </li>
+            <li>
+              <h3>Invoice generation</h3>
+              <p>Developed subscription-specific invoice generation, addressing the existing coupling between invoice creation and <code>Customer::Campaign</code>.</p>
+            </li>
+            <li>
+              <h3>Invoice charging</h3>
+              <p>Implemented subscription-specific charging and integrated it with the existing custom billing system.</p>
+              <p>Introduced a lightweight, extendable factory for choosing the payment strategy:</p>
+              <figure class="code-block">
+                <figcaption>payable_strategy_factory.rb</figcaption>
+                <pre><code class="language-ruby"># frozen_string_literal: true
+
+                  class Invoice::Charging::PayableStrategies::PayableStrategyFactory
+                    def self.build_strategy(invoice, service)
+                      if invoice.ppc? || invoice.ppl?
+                        Invoice::Charging::PayableStrategies::CampaignStrategy.new(invoice, service)
+                      elsif invoice.subscription?
+                        Invoice::Charging::PayableStrategies::SubscriptionStrategy.new(invoice, service)
+                      else
+                        Invoice::Charging::PayableStrategies::DefaultStrategy.new(invoice, service)
+                      end
+                    end
+                  end
+                </code></pre>
+              </figure>
+              <p>This way, the existing charging service can be reused with minimal refactoring while staying agnostic of the type of invoice it charges:</p>
+              <figure class="code-block">
+                <figcaption>charge_invoice_service.rb</figcaption>
+                <pre><code class="language-ruby"># frozen_string_literal: true
+
+                  class Invoice::Charging::ChargeInvoiceService &lt; Invoice::Charging::BaseService
+                  ...
+                    def send_charge_failed_notification(charge_failed2 = false)
+                      payable_strategy.send_charge_failed_notification(charge_failed2)
+                    end
+
+                    def handle_network_retries_exceeded
+                      increment_retries
+                      status!(:network_retries_exceeded, network_retries: invoice.network_retries)
+
+                      payable_strategy.handle_network_retries_exceeded(payment_detail.cc_four_digits, 3000)
+                    end
+
+                    def handle_number_attempts_exceeded
+                      increment_retries
+                      status!(:number_attempts_exceeded, charge_retries: invoice.charge_retries)
+
+                      payable_strategy.handle_number_attempts_exceeded(payment_detail.cc_four_digits, sale_result&amp;.transaction&amp;.processor_response_code)
+                    end
+                  ...
+                </code></pre>
+              </figure>
+            </li>
+          </ol>
+        </section>
+
+        <section class="case-section" aria-labelledby="results-title">
+          <h2 id="results-title">Results</h2>
+          <div class="prose">
+            <ul>
+              <li>Introduced a new subscription business capability with an independent domain model.</li>
+              <li>Implemented a dedicated billing lifecycle covering installments, invoice generation, and charging.</li>
+              <li>Reduced coupling between campaign-specific logic and invoicing responsibilities.</li>
+              <li>Avoided adding further responsibilities to an already overloaded model.</li>
+              <li>Delivered architectural improvements incrementally while keeping the refactoring within the initiative's scope.</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading">Key competencies</h3>
+          <ul class="tags">
+            <li>Software architecture</li>
+            <li>Domain modeling</li>
+            <li>Legacy system refactoring</li>
+            <li>Separation of concerns</li>
+            <li>Object-oriented design</li>
+            <li>Billing system integration</li>
+            <li>Technical decision-making</li>
+            <li>End-to-end feature ownership</li>
+          </ul>
+        </section>
+
+        <p class="case-footer">
+          <a class="btn" href="../index.html#case-studies">← All case studies</a>
+          <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Anna Poltieva</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>
