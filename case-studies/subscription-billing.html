@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary">
 
   <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0d1526" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
   <script>
@@ -127,66 +127,65 @@
                 <figcaption>subscription_model.rb</figcaption>
                 <pre><code class="language-ruby"># frozen_string_literal: true
 
-                  class SubscriptionExample &lt; ApplicationRecord
-                    acts_as_paranoid
+class SubscriptionExample &lt; ApplicationRecord
+  acts_as_paranoid
 
-                    enum status: {
-                      active: 0,
-                      cancelled: 1,
-                      expired: 2,
-                      renewed: 3
-                    }
-                    enum billing_cycle: { monthly: 0, annual: 1 }
+  enum status: {
+    active: 0,
+    cancelled: 1,
+    expired: 2,
+    renewed: 3
+  }
+  enum billing_cycle: { monthly: 0, annual: 1 }
 
-                    # Associations
-                    belongs_to :customer, class_name: '::Customer'
-                    belongs_to :payment_detail, class_name: 'Account::PaymentDetail'
-                    has_many :installments, class_name: '::Subscription::Installment', dependent: :destroy
-                    has_paper_trail versions: { class_name: '::Subscription::Version' }
+  # Associations
+  belongs_to :customer, class_name: '::Customer'
+  belongs_to :payment_detail, class_name: 'Account::PaymentDetail'
+  has_many :installments, class_name: '::Subscription::Installment', dependent: :destroy
+  has_paper_trail versions: { class_name: '::Subscription::Version' }
 
-                    # Validations
-                    validates :amount, :billing_cycle, :end_date, :customer,
-                              :start_date, :status, presence: true
-                    validates :amount, numericality: { only_float: true }
-                    validates :auto_renew, inclusion: { in: [true, false] }
-                    validates :cc_active, inclusion: { in: [true, false] }
-                    validates :active_invoice, inclusion: { in: [true, false] }
-                    validate :only_one_active_type, if: -&gt;{ cc_active_changed? || active_invoice_changed? }
-                    validate :dates_are_first_of_month, if: -&gt;{ start_date_changed? || end_date_changed? }
-                    validate :check_cc_expiry_date, if: -&gt;{ cc_active? }
-                    validate :check_payment_method_valid, if: :validate_check_payment_method_valid?
+  # Validations
+  validates :amount, :billing_cycle, :end_date, :customer,
+            :start_date, :status, presence: true
+  validates :amount, numericality: { only_float: true }
+  validates :auto_renew, inclusion: { in: [true, false] }
+  validates :cc_active, inclusion: { in: [true, false] }
+  validates :active_invoice, inclusion: { in: [true, false] }
+  validate :only_one_active_type, if: -&gt;{ cc_active_changed? || active_invoice_changed? }
+  validate :dates_are_first_of_month, if: -&gt;{ start_date_changed? || end_date_changed? }
+  validate :check_cc_expiry_date, if: -&gt;{ cc_active? }
+  validate :check_payment_method_valid, if: :validate_check_payment_method_valid?
 
-                    # Callbacks
-                    after_create :create_installments
+  # Callbacks
+  after_create :create_installments
 
-                    def dates_are_first_of_month
-                      errors.add(:start_date, 'must be the first of the month.') if start_date.day != 1
-                      errors.add(:end_date, 'must be the end of the month.') if end_date.day != end_date.end_of_month.day
-                    end
+  def dates_are_first_of_month
+    errors.add(:start_date, 'must be the first of the month.') if start_date.day != 1
+    errors.add(:end_date, 'must be the end of the month.') if end_date.day != end_date.end_of_month.day
+  end
 
-                    def only_one_active_type
-                      return unless cc_active? &amp;&amp; active_invoice?
+  def only_one_active_type
+    return unless cc_active? &amp;&amp; active_invoice?
 
-                      errors.add(:base, 'Only one of Credit Card Active or Bank Transfer Active can be true.')
-                    end
+    errors.add(:base, 'Only one of Credit Card Active or Bank Transfer Active can be true.')
+  end
 
-                    def check_cc_expiry_date
-                      Calculations::Subscription::CheckCcExpiryDate.new(self).perform
-                    end
+  def check_cc_expiry_date
+    Calculations::Subscription::CheckCcExpiryDate.new(self).perform
+  end
 
-                    def validate_check_payment_method_valid?
-                      cc_active_changed?(from: false, to: true) || payment_detail_id_changed?
-                    end
+  def validate_check_payment_method_valid?
+    cc_active_changed?(from: false, to: true) || payment_detail_id_changed?
+  end
 
-                    def check_payment_method_valid
-                      Calculations::Subscription::CheckPaymentMethodValid.new(self).perform
-                    end
+  def check_payment_method_valid
+    Calculations::Subscription::CheckPaymentMethodValid.new(self).perform
+  end
 
-                    def create_installments
-                      Calculations::Subscription::CreateSubscriptionInstallments.new(self).perform
-                    end
-                  end
-                </code></pre>
+  def create_installments
+    Calculations::Subscription::CreateSubscriptionInstallments.new(self).perform
+  end
+end</code></pre>
               </figure>
             </li>
             <li>
@@ -205,45 +204,43 @@
                 <figcaption>payable_strategy_factory.rb</figcaption>
                 <pre><code class="language-ruby"># frozen_string_literal: true
 
-                  class Invoice::Charging::PayableStrategies::PayableStrategyFactory
-                    def self.build_strategy(invoice, service)
-                      if invoice.ppc? || invoice.ppl?
-                        Invoice::Charging::PayableStrategies::CampaignStrategy.new(invoice, service)
-                      elsif invoice.subscription?
-                        Invoice::Charging::PayableStrategies::SubscriptionStrategy.new(invoice, service)
-                      else
-                        Invoice::Charging::PayableStrategies::DefaultStrategy.new(invoice, service)
-                      end
-                    end
-                  end
-                </code></pre>
+class Invoice::Charging::PayableStrategies::PayableStrategyFactory
+  def self.build_strategy(invoice, service)
+    if invoice.ppc? || invoice.ppl?
+      Invoice::Charging::PayableStrategies::CampaignStrategy.new(invoice, service)
+    elsif invoice.subscription?
+      Invoice::Charging::PayableStrategies::SubscriptionStrategy.new(invoice, service)
+    else
+      Invoice::Charging::PayableStrategies::DefaultStrategy.new(invoice, service)
+    end
+  end
+end</code></pre>
               </figure>
               <p>This way, the existing charging service can be reused with minimal refactoring while staying agnostic of the type of invoice it charges:</p>
               <figure class="code-block">
                 <figcaption>charge_invoice_service.rb</figcaption>
                 <pre><code class="language-ruby"># frozen_string_literal: true
 
-                  class Invoice::Charging::ChargeInvoiceService &lt; Invoice::Charging::BaseService
-                  ...
-                    def send_charge_failed_notification(charge_failed2 = false)
-                      payable_strategy.send_charge_failed_notification(charge_failed2)
-                    end
+class Invoice::Charging::ChargeInvoiceService &lt; Invoice::Charging::BaseService
+...
+  def send_charge_failed_notification(charge_failed2 = false)
+    payable_strategy.send_charge_failed_notification(charge_failed2)
+  end
 
-                    def handle_network_retries_exceeded
-                      increment_retries
-                      status!(:network_retries_exceeded, network_retries: invoice.network_retries)
+  def handle_network_retries_exceeded
+    increment_retries
+    status!(:network_retries_exceeded, network_retries: invoice.network_retries)
 
-                      payable_strategy.handle_network_retries_exceeded(payment_detail.cc_four_digits, 3000)
-                    end
+    payable_strategy.handle_network_retries_exceeded(payment_detail.cc_four_digits, 3000)
+  end
 
-                    def handle_number_attempts_exceeded
-                      increment_retries
-                      status!(:number_attempts_exceeded, charge_retries: invoice.charge_retries)
+  def handle_number_attempts_exceeded
+    increment_retries
+    status!(:number_attempts_exceeded, charge_retries: invoice.charge_retries)
 
-                      payable_strategy.handle_number_attempts_exceeded(payment_detail.cc_four_digits, sale_result&amp;.transaction&amp;.processor_response_code)
-                    end
-                  ...
-                </code></pre>
+    payable_strategy.handle_number_attempts_exceeded(payment_detail.cc_four_digits, sale_result&amp;.transaction&amp;.processor_response_code)
+  end
+...</code></pre>
               </figure>
             </li>
           </ol>

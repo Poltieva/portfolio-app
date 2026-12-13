@@ -16,14 +16,26 @@
      [data-theme] override set by the toggle in js/main.js. */
   color-scheme: light dark;
 
-  --bg:          light-dark(#fbfbfa, #111113);
-  --surface:     light-dark(#ffffff, #1a1a1d);
-  --text:        light-dark(#1b1b1f, #ececef);
-  --text-muted:  light-dark(#5d5d66, #a0a0aa);
-  --border:      light-dark(#e6e6e3, #2a2a2f);
+  --bg:          light-dark(#fbfbfa, #0d1526);  /* dark theme: navy rather than black */
+  --surface:     light-dark(#ffffff, #152039);
+  --text:        light-dark(#1b1b1f, #e6ebf5);
+  --text-muted:  light-dark(#5d5d66, #9aa7bf);
+  --border:      light-dark(#e6e6e3, #24314d);
   --accent:      light-dark(#2f5bea, #8ea8ff);
   --accent-text: light-dark(#ffffff, #0d1330);
-  --code-bg:     light-dark(#f4f4f2, #0d0d0f);
+  --code-bg:     light-dark(#f4f4f2, #0a1120);
+  --code-text:   light-dark(#1f2328, #d4dae6);
+
+  /* Syntax colours, after VS Code's Light+ and Dark+ themes (used by js/main.js) */
+  --syn-comment:  light-dark(#008000, #6a9955);
+  --syn-keyword:  light-dark(#af00db, #c586c0);
+  --syn-function: light-dark(#795e26, #dcdcaa);
+  --syn-type:     light-dark(#267f99, #4ec9b0);
+  --syn-string:   light-dark(#a31515, #ce9178);
+  --syn-number:   light-dark(#098658, #b5cea8);
+  --syn-constant: light-dark(#0000ff, #569cd6);
+  --syn-symbol:   light-dark(#0070c1, #4fc1ff);
+  --syn-variable: light-dark(#001080, #9cdcfe);
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -96,10 +108,22 @@ pre {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--code-bg);
+  color: var(--code-text);
   font-size: 0.85rem;
   line-height: 1.6;
   tab-size: 2;
 }
+
+/* Syntax highlighting: spans added by js/main.js */
+.tok-comment  { color: var(--syn-comment); }
+.tok-keyword  { color: var(--syn-keyword); }
+.tok-function { color: var(--syn-function); }
+.tok-type     { color: var(--syn-type); }
+.tok-string   { color: var(--syn-string); }
+.tok-number   { color: var(--syn-number); }
+.tok-constant { color: var(--syn-constant); }
+.tok-symbol   { color: var(--syn-symbol); }
+.tok-variable { color: var(--syn-variable); }
 
 :not(pre) > code {
   padding: 0.1em 0.35em;

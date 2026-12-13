@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary">
 
   <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0d1526" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
   <script>
@@ -148,42 +148,41 @@
             <figcaption>charge_clicks_service_spec.rb <span class="code-note">· anonymized excerpt</span></figcaption>
             <pre><code class="language-ruby"># frozen_string_literal: true
 
-              require 'rails_helper'
+require 'rails_helper'
 
-              RSpec.describe Customer::Campaign::Charge::ChargeClicksService do
-                describe '#perform' do
-                  context 'when campaign is found' do
-                    context 'when campaign is paused' do
-                      context 'when duplicate comes in after the main leads was charged' do
-                        ...
-                      end
+RSpec.describe Customer::Campaign::Charge::ChargeClicksService do
+  describe '#perform' do
+    context 'when campaign is found' do
+      context 'when campaign is paused' do
+        context 'when duplicate comes in after the main leads was charged' do
+          ...
+        end
 
-                      context 'when balance differs from ppc balances' do
-                        let!(:ahoy_event) { create(:ahoy_event, name: 'Lead', provider: provider, visit: visit) }
+        context 'when balance differs from ppc balances' do
+          let!(:ahoy_event) { create(:ahoy_event, name: 'Lead', provider: provider, visit: visit) }
 
-                        before do
-                          campaign.increment_balance!(102)
-                          campaign.update(balance: 10_340)
-                        end
+          before do
+            campaign.increment_balance!(102)
+            campaign.update(balance: 10_340)
+          end
 
-                        # rubocop:disable RSpec/MultipleExpectations
-                        it 'sends email to provider' do
-                          expect_any_instance_of(ProvidersWorker).to receive(:perform) do |_, action, args|
-                            expect(action).to eq('send_problematic_balance_notification')
-                            expect(args[:provider_id]).to eq(campaign.provider_id)
-                            expect(args[:last_balance]).to eq(campaign.reload.balance)
-                            expect(args[:last_ppc_balance].except('updated_at')).to(
-                              eq(campaign.ppc_balances.order(:updated_at).last.as_json.except('updated_at'))
-                            )
-                            expect(args[:last_recorded_click_id]).to eq(ahoy_event.id)
-                          end
+          # rubocop:disable RSpec/MultipleExpectations
+          it 'sends email to provider' do
+            expect_any_instance_of(ProvidersWorker).to receive(:perform) do |_, action, args|
+              expect(action).to eq('send_problematic_balance_notification')
+              expect(args[:provider_id]).to eq(campaign.provider_id)
+              expect(args[:last_balance]).to eq(campaign.reload.balance)
+              expect(args[:last_ppc_balance].except('updated_at')).to(
+                eq(campaign.ppc_balances.order(:updated_at).last.as_json.except('updated_at'))
+              )
+              expect(args[:last_recorded_click_id]).to eq(ahoy_event.id)
+            end
 
-                          result
-                        end
-                        # rubocop:enable RSpec/MultipleExpectations
-                      end
-                      ...
-              </code></pre>
+            result
+          end
+          # rubocop:enable RSpec/MultipleExpectations
+        end
+        ...</code></pre>
           </figure>
         </section>
 
