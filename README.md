@@ -34,4 +34,8 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Cloudflare Pages, to be set up. There is no build step: the site is served as-is from this folder.
+Cloudflare Workers (static assets), deployed from GitHub on every push to `main`. There is no build step: the site is served as-is from this folder.
+
+- `wrangler.jsonc` configures the deploy (assets from the repo root, `404.html` for missing pages).
+- `.assetsignore` lists repo files that are not published, such as this README.
+- `_headers` sets the security headers.
